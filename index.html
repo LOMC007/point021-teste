@@ -174,7 +174,7 @@ $("m").addEventListener("click",e=>{const t=e.target;if($("obs"))obsTxt=$("obs")
  if("paid" in b.dataset){if(API)return enviar();const o={id:String(1000+orders.length+1),n:user.n,w:user.w,a:user.a,modo,pay,items:Object.entries(cart).map(([i,q])=>q+"x "+M[i].n),t:tot(),s:pay==="pix"?"Recebido":"Aguardando aceite"};
   orders.push(o);save("p021_orders",orders);for(const k in cart)delete cart[k];menu();bar();placed(o);painel()}
 });
-$("m").addEventListener("submit",e=>{e.preventDefault();if(API){const a=$("ua")?$("ua").value.trim():"",r=$("ur")?$("ur").value.trim():"";user={n:$("un").value.trim(),w:$("uw").value.trim(),a:a?a+(r?" ("+r+")":""):(user&&user.a)||""};save("p021_user",user);return payView()}user={n:$("un").value.trim(),w:$("uw").value.trim(),a:$("ua").value.trim()+($("ur").value.trim()?" ("+$("ur").value.trim()+")":"")};save("p021_user",user);payView()});
+$("m").addEventListener("submit",e=>{e.preventDefault();if(API){const a=$("ua")?$("ua").value.trim():"",r=$("ur")?$("ur").value.trim():"";user={n:$("un").value.trim(),w:$("uw").value.trim(),a:a?a+(r?" ("+r+")":""):""};save("p021_user",{n:user.n,w:user.w});return payView()}user={n:$("un").value.trim(),w:$("uw").value.trim(),a:$("ua").value.trim()+($("ur").value.trim()?" ("+$("ur").value.trim()+")":"")};save("p021_user",user);payView()});
 $("entrar").addEventListener("click",()=>{if($("pw").value==="021"){$("login").style.display="none";$("ords").style.display="block";painel()}else{$("pw").value="";$("pw").placeholder="Senha incorreta"}});
 $("ords").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const o=orders.find(x=>x.id===b.dataset.o);o.s=b.dataset.a;save("p021_orders",orders);painel()});
 
@@ -186,8 +186,8 @@ async function carregar(){try{const j=await(await fetch(API+"?a=menu")).json();i
  for(const k in cart)delete cart[k];tabs();menu();bar();
  }catch(e){$("menu").insertAdjacentHTML("afterbegin",'<p class="muted">Cardápio offline no momento. Atualize a página.</p>')}}
 function userView(){if(!API)return userView0();
- if(user&&(modo==="retirada"||user.a)){payView();return}
- open(`<h3 style="font-size:28px">${modo==="entrega"?"Para onde entregar?":"Seus dados"}</h3><p class="muted">Rapidinho, sem senha. Fica salvo neste celular para a próxima vez.</p>
+ if(user&&modo==="retirada"){payView();return}LAT=null;LNG=null;autoEnd="";
+ open(`<h3 style="font-size:28px">${modo==="entrega"?"Para onde entregar?":"Seus dados"}</h3><p class="muted">Rapidinho, sem senha. Seu nome e WhatsApp ficam salvos neste celular.</p>
  <form id="fu"><label>Nome<input id="un" required autocomplete="name" value="${user?esc(user.n):""}"></label><label>WhatsApp<input id="uw" required inputmode="tel" autocomplete="tel" placeholder="(22) 99999-9999" value="${user?esc(user.w):""}"></label>
  ${modo==="entrega"?'<button type="button" class="btn alt" id="geo" style="width:100%;margin:4px 0 8px">📍 Marcar minha localização no mapa</button><div id="mapa" style="display:none;height:230px;border-radius:12px;margin-bottom:6px"></div><p class="muted" id="geomsg"></p><label>Endereço de entrega<input id="ua" required autocomplete="street-address" placeholder="Rua, número, bairro"></label><label>Ponto de referência<input id="ur"></label>':'<p class="muted">Retirada no local: não precisa de endereço.</p>'}
  <button class="btn" style="width:100%">Continuar para o pagamento</button></form>`)}

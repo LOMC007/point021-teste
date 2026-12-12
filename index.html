@@ -41,7 +41,7 @@ nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;margi
 <h1>Sua fome pede<br><em>o melhor.</em></h1>
 <div class="pills"><span>Hambúrguer artesanal</span><span>Pizza</span><span>Delivery Saquarema e Araruama</span><span>Todo dia a partir das 18h</span></div>
 <p>Escolha no cardápio, pague no Pix e acompanhe seu pedido até chegar. Sem ligação, sem mensagem perdida.</p>
-<p style="margin-top:20px"><a href="#cardapio"><button class="btn">Ver cardápio</button></a></p>
+<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a href="#cardapio"><button class="btn">Ver cardápio</button></a><a href="https://wa.me/5521995145825" target="_blank" rel="noopener"><button class="btn" style="background:#25d366;color:#04210f">💬 WhatsApp</button></a></p>
 </div><img src="img/burger.jpg" alt="Hambúrguer artesanal do Point 021"></section></div>
 
 <style>
@@ -67,15 +67,15 @@ nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;margi
 @media(max-width:720px){.about{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:14px}
 </style>
-<div class="wrap"><section class="about"><img src="img/chef.jpg" alt="Chef do Point 021 com uma pizza"><div><h2 style="font-size:40px">Feito com amor desde 2021</h2><p>Hambúrguer artesanal e pizza saindo da cozinha do Point 021, na Estrada dos Cajueiros, Vilatur. Entregamos em Saquarema e Araruama.</p><p>Estrada dos Cajueiros, 1964 · Vilatur, Saquarema – RJ<br>WhatsApp: (21) 99514-5825</p></div></section></div>
+<div class="wrap"><section class="about"><img src="img/chef.jpg" alt="Chef do Point 021 com uma pizza"><div><h2 style="font-size:40px">Feito com amor desde 2021</h2><p>Hambúrguer artesanal e pizza saindo da cozinha do Point 021, na Estrada dos Cajueiros, Vilatur. Entregamos em Saquarema e Araruama.</p><p>Estrada dos Cajueiros, 1964 · Vilatur, Saquarema – RJ</p><p><a href="https://wa.me/5521995145825" target="_blank" rel="noopener"><button class="btn" style="background:#25d366;color:#04210f">💬 Falar no WhatsApp da loja</button></a></p></div></section></div>
 <footer><div class="wrap">Point 021 Hamburgueria e Pizzaria</div></footer>
 
 <style>
 .bar{position:fixed;left:0;right:0;bottom:0;background:#000;z-index:5;border-top:1px solid var(--line)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 66px}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
 .modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
-.modal>div{background:var(--bg);width:min(560px,100%);border-radius:18px 18px 0 0;padding:20px 20px 80px;max-height:90vh;overflow:auto;border:1px solid var(--line)}
+.modal>div{background:var(--bg);width:min(560px,100%);border-radius:18px 18px 0 0;padding:20px 20px 30px;max-height:90vh;overflow:auto;border:1px solid var(--line)}
 .x{float:right;background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px}
 .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
 .q{display:flex;align-items:center;gap:6px}.q button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink)}
@@ -133,6 +133,7 @@ function close(){$("m").classList.remove("on")}
 function cartView(){
  const ls=Object.entries(cart);
  open(`<h3 style="font-size:28px">Seu pedido</h3>${ls.map(([i,q])=>`<div class="ln"><span>${M[i].n}<br><span class="muted">${brl(M[i].p)}</span></span><span class="q"><button data-m="${i}" aria-label="Menos">−</button><b>${q}</b><button data-p="${i}" aria-label="Mais">+</button></span></div>`).join("")}
+ <label>Alguma observação do pedido? (opcional)<textarea id="obs" maxlength="200" rows="2" style="width:100%">${esc(obsTxt)}</textarea></label>
  <div class="seg"><button data-mo="entrega" aria-pressed="${modo==="entrega"}">Entrega (+${brl(TAXA)})</button><button data-mo="retirada" aria-pressed="${modo==="retirada"}">Retirar no local</button></div>
  <p style="font-weight:700">Total: ${brl(tot())}</p><button class="btn" style="width:100%" data-next>Continuar</button>`);
 }
@@ -161,7 +162,7 @@ function route(){const on=location.hash==="#painel";$("painel").classList.toggle
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;tabs();menu()});
 $("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;cart[b.dataset.i]=(cart[b.dataset.i]||0)+1;menu();bar()});
 $("ver").addEventListener("click",cartView);
-$("m").addEventListener("click",e=>{const t=e.target;
+$("m").addEventListener("click",e=>{const t=e.target;if($("obs"))obsTxt=$("obs").value;
  if(t===$("m")||t.closest("[data-x]"))return close();
  const b=t.closest("button");if(!b)return;
  if(b.dataset.m||b.dataset.p){const i=b.dataset.m??b.dataset.p;cart[i]+=b.dataset.p?1:-1;if(cart[i]<=0)delete cart[i];menu();bar();Object.keys(cart).length?cartView():close();return}
@@ -193,16 +194,16 @@ function userView(){if(!API)return userView0();
 function payView(){if(!API)return payView0();
  open(`<h3 style="font-size:28px">Pagamento</h3><p class="muted">${esc(user.n)} · ${modo==="entrega"?esc(user.a):"Retirada no local"} <button class="x" style="float:none" data-edit>alterar</button></p>
  <div class="seg"><button data-pay="pix" aria-pressed="${pay==="pix"}">Pix agora</button>${aceitaDin?`<button data-pay="din" aria-pressed="${pay==="din"}">Dinheiro na entrega</button>`:""}</div>
- <label>Alguma observação? (opcional)<textarea id="obs" maxlength="200" rows="2" style="width:100%">${esc(obsTxt)}</textarea></label>
  <p style="font-weight:700">Total: ${brl(tot())}</p><p class="muted">${pay==="pix"?"O QR code aparece no próximo passo. O pedido vai para a cozinha assim que o Pix é confirmado.":"A loja confirma seu pedido antes de preparar."}</p>
  <button class="btn" style="width:100%" data-paid>${pay==="pix"?"Gerar Pix":"Enviar pedido"}</button>`)}
 let LAT=null,LNG=null;
 function carregaLeaflet(){return new Promise(ok=>{if(window.L)return ok();const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=ok;s.onerror=()=>ok("x");document.head.appendChild(s)})}
+let autoEnd="";async function endAuto(){try{const r=await(await fetch("https://nominatim.openstreetmap.org/reverse?format=json&accept-language=pt-BR&zoom=18&lat="+LAT+"&lon="+LNG)).json();const a=r.address||{};const txt=[a.road,a.house_number,a.suburb||a.neighbourhood||a.quarter,a.city||a.town||a.village].filter(Boolean).join(", ");const el=$("ua");if(txt&&el&&(!el.value||el.value===autoEnd)){el.value=txt;autoEnd=txt;$("geomsg").textContent="Endereço preenchido pelo mapa. Confira e complete o número da casa e a referência."}}catch(e){}}
 async function marcarMapa(){const msg=$("geomsg");msg.textContent="Procurando sua localização…";
  if(!navigator.geolocation){msg.textContent="Seu celular não permitiu. Escreva o endereço abaixo.";return}
  navigator.geolocation.getCurrentPosition(async p=>{LAT=p.coords.latitude;LNG=p.coords.longitude;const ld=await carregaLeaflet();if(ld==="x"||!window.L){msg.textContent="📍 Localização marcada. Escreva também a rua e o número.";return}const d=$("mapa");d.style.display="block";
   const mp=L.map(d).setView([LAT,LNG],17);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mp);
-  const mk=L.marker([LAT,LNG],{draggable:true}).addTo(mp);mk.on("dragend",()=>{const q=mk.getLatLng();LAT=q.lat;LNG=q.lng});mp.on("click",e=>{mk.setLatLng(e.latlng);LAT=e.latlng.lat;LNG=e.latlng.lng});
+  const mk=L.marker([LAT,LNG],{draggable:true}).addTo(mp);mk.on("dragend",()=>{const q=mk.getLatLng();LAT=q.lat;LNG=q.lng;endAuto()});mp.on("click",e=>{mk.setLatLng(e.latlng);LAT=e.latlng.lat;LNG=e.latlng.lng;endAuto()});endAuto();
   msg.textContent="Confira o ponto. Se estiver errado, arraste o pino ou toque no lugar certo. Escreva também a rua e o número.";},
   ()=>{msg.textContent="Não conseguimos sua localização. Escreva o endereço abaixo."},{enableHighAccuracy:true,timeout:15000})}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="geo")marcarMapa()});
